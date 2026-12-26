@@ -1,0 +1,20 @@
+{
+    "name": "chkltlabs/laravel-decoy",
+    "description": "Application-level deception and AI security for Laravel",
+    "license": "MIT",
+    "type": "library",
+    "require": {
+        "php": "^8.2",
+        "illuminate/cache": "^11.0|^12.0|^13.0",
+        "illuminate/console": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "phpunit/phpunit": "^11.0|^12.0|^13.0"
+    },
+    "autoload": {"psr-4": {"Chkltlabs\\Decoy\\": "src/"}},
+    "extra": {"laravel": {"providers": ["Chkltlabs\\Decoy\\DecoyServiceProvider"]}},
+    "scripts": {"test": "phpunit tests"}
+}

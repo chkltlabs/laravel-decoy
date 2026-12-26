@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640"><rect width="1280" height="640" fill="#F5F0E5"/><rect x="17" y="17" width="1246" height="606" stroke="#174C3C" stroke-opacity=".4" fill="none" rx="7"/><g transform="translate(65 175)"><circle cx="190" cy="139" r="123" fill="#EFC77F"/><g stroke="#202824" stroke-width="6" stroke-linejoin="round">
+<path fill="#174C3C" d="M73 92 Q80 37 130 36 C173 34 185 63 181 90 Q173 123 196 134 L170 176 91 173 119 134 Q95 131 87 113Z"/>
+<path fill="#307358" stroke="none" d="M85 84 Q100 29 154 51 Q119 48 85 84 M162 65 Q179 84 151 112 Q169 89 162 65"/>
+<path fill="#D69B32" d="M82 85 Q62 109 21 115 Q9 126 36 129 L99 115Z"/>
+<path fill="none" stroke-width="3" d="M18 122 L91 109 M67 105 l7 -3"/>
+<circle fill="#D69B32" cx="114" cy="81" r="9"/><circle fill="#F5F0E5" stroke="none" cx="116" cy="79" r="2.5"/>
+<path fill="#F5F0E5" stroke-width="4" d="M112 134 Q158 147 183 116 L193 133 Q155 161 100 148Z"/>
+<path fill="#936442" d="M108 146 Q159 160 190 128 C260 163 311 129 370 128 L351 156 373 155 Q350 228 257 229 L120 229 Q27 220 108 146Z"/>
+<path fill="#BC7B46" stroke="none" d="M93 173 Q85 212 133 218 Q68 217 93 173 M107 165 Q111 192 148 207 Q107 200 107 165"/>
+<path fill="#DCCBA6" d="M159 151 C215 111 280 157 349 145 Q313 169 343 183 Q327 224 254 225 L172 225 Q126 183 159 151Z"/>
+<path fill="#334E5C" d="M166 153 Q202 127 257 148 L332 161 Q262 203 210 185Z"/>
+<path fill="#F5F0E5" stroke-width="3" d="M165 154 Q205 122 248 145 L309 160 244 162 275 171 Q203 181 165 154Z"/>
+<path stroke="#936442" stroke-width="3" fill="none" d="M183 153 Q209 141 241 153 M164 185 Q178 211 257 212 M195 192 Q253 213 309 187"/>
+<path fill="#202824" d="M91 220 L312 219 277 232 125 232Z"/>
+</g><path d="M37 232 H367 M87 249 H213 M239 249 H319 M155 265 H258" stroke="#174C3C" stroke-linecap="round" stroke-width="7"/><g fill="#174C3C"><text x="416" y="86" font-family="DejaVu Sans" font-size="16" font-weight="bold" letter-spacing="5">CHKLT LABS  /  OPEN SOURCE</text><text x="410" y="174" font-size="88" font-family="DejaVu Serif" font-weight="bold" letter-spacing="-4">Laravel Decoy</text><text x="416" y="227" font-family="DejaVu Sans" font-size="25">Canaries for Laravel applications and AI agents</text></g></g></svg>
