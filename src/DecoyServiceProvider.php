@@ -16,7 +16,13 @@ final class DecoyServiceProvider extends ServiceProvider
         foreach ([Inspector::class => NormalizedInspector::class, Policy::class => DefaultPolicy::class, SignalStore::class => CacheStore::class] as $contract => $implementation) {
             $this->app->bindIf($contract, $implementation);
         }
-        $this->app->singleton(Manager::class);
+        $this->app->singleton(Manager::class, static function ($app): Manager {
+            $store = $app->make(SignalStore::class);
+            // A stateful extension must see the same history during evaluation and release.
+            $app->instance(SignalStore::class, $store);
+
+            return new Manager($app->make(Inspector::class), $app->make(Policy::class), $store);
+        });
     }
 
     public function boot(): void
@@ -30,9 +36,10 @@ final class DecoyServiceProvider extends ServiceProvider
         })->purpose('List registered detectors');
         Artisan::command('decoy:status', function (): int {
             $mode = config('decoy.mode');
-            $cache = Cache::store(config('decoy.store'));
-            $key = 'decoy:check:'.bin2hex(random_bytes(8));
-            $ok = in_array($mode, ['disabled', 'observe', 'protect', 'enforce'], true) && (config('decoy.key') || config('app.key')) && $cache->put($key, 1, 10) && $cache->pull($key) == 1;
+            $ok = Configuration::ready();
+            if ($ok && config('cache.stores.'.(config('decoy.store') ?: config('cache.default')).'.driver') === 'array') {
+                $this->warn('Array cache is process-local. Do not rely on it across requests.');
+            }
             $this->line($ok ? "Ready ($mode)" : 'Check configuration or cache');
 
             return $ok ? 0 : 1;

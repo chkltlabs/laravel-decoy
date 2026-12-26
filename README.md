@@ -57,16 +57,16 @@ The optional form adapter requires spatie/laravel-honeypot 4.7.3 or compatible. 
 
 DECOY_MODE defaults to observe. Disabled bypasses detection and reporting. Explicit marker helpers remain available. Observe records signals and returns would-throttle for correlated activity. Protect recommends suppress for confirmed disclosure and alert for other confirmed signals. Enforce additionally sets a 15-minute cooldown for three unconfirmed observations in two categories within ten minutes. Correlation uses up to 128 recent signals. Assess trusted traffic in your application before reporting.
 
-Pass the same server-side session ID to report and remaining. Apply a restriction when remaining returns positive seconds. Use release with the pseudonymous decision subject for manual release. Cache failures degrade correlation. evaluate updates correlation without emitting events. Consumers implement business responses and may emit Events\ResponseExecuted after acting.
+Pass the same server-side session ID to report and remaining. Apply a restriction when remaining returns positive seconds. Use release with the pseudonymous decision subject for manual release. A failed history or cooldown write returns degraded. Invalid modes and nonpositive or impossible correlation settings also return degraded. Inspect this decision in the host before taking action. evaluate updates correlation without emitting events. Consumers implement business responses and may emit Events\ResponseExecuted after acting.
 
 Listen for Events\SignalDetected, CanaryTriggered and DecisionMade. Additional events include CanaryRegistered, CanaryRotated, VerificationFinished and PruneRequested. Use static developer labels only. Never put request contents in labels or persist session IDs. Bind Inspector, Policy or SignalStore before resolving Manager to customize behavior. Listener failures propagate to the caller.
 
 ## Operations
 
-* decoy:list lists custom detectors. decoy:status checks configuration and cache.
+* decoy:list lists custom detectors. decoy:status checks configuration, a cache lock and a read/write cycle. Process-local caches cannot correlate different requests.
 * decoy:verify checks clean and marked output locally. decoy:test emits a synthetic decision, excluded from metrics. Neither contacts an AI provider.
 * decoy:rotate NAME rotates a named identifier. decoy:prune invokes host retention listeners.
-* decoy:metrics prints approximate daily counts by severity. Counters expire after two days.
+* decoy:metrics prints approximate daily counts by severity. Counters expire logically after two days. Physical deletion depends on your cache driver. Schedule cleanup for persistent cache tables.
 
 Test new detectors with synthetic fixtures. Track false positives and rerun verification when models change. For development run composer install and composer test. Contributions should include a regression test. Report suspected vulnerabilities privately via GitHub security advisories or email Erik@ErikGratz.com without private data.
 

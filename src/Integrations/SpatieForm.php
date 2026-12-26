@@ -15,9 +15,13 @@ final class SpatieForm implements Detector
 
     public function detect(#[\SensitiveParameter] mixed $input): ?Signal
     {
+        $checker = app(SpamProtection::class);
+        if (! is_array($input) || array_filter($input, fn (mixed $item): bool => ! is_string($item) && $item !== null)) {
+            return new Signal('spatie', 'form', $this->surface);
+        }
         try {
-            app(SpamProtection::class)->check($input);
-        } catch (SpamException|\TypeError) {
+            $checker->check($input);
+        } catch (SpamException) {
             return new Signal('spatie', 'form', $this->surface);
         }
 

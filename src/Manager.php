@@ -25,7 +25,7 @@ final class Manager
         return array_keys($this->detectors);
     }
 
-    public function detect(string $name, #[\SensitiveParameter] mixed $input, ?string $session = null): ?Decision
+    public function detect(string $name, #[\SensitiveParameter] mixed $input, #[\SensitiveParameter] ?string $session = null): ?Decision
     {
         if (config('decoy.mode') === 'disabled') {
             return null;
@@ -43,7 +43,7 @@ final class Manager
         return new Marker($name, 'dc_'.bin2hex(random_bytes(24)), now()->timestamp + (int) config('decoy.ttl'));
     }
 
-    public function inspect(Marker $marker, #[\SensitiveParameter] string $text): bool
+    public function inspect(#[\SensitiveParameter] Marker $marker, #[\SensitiveParameter] string $text): bool
     {
         if ($marker->expiresAt <= now()->timestamp) {
             throw new \RuntimeException('Expired inspection marker.');
@@ -65,6 +65,9 @@ final class Manager
     public function evaluate(Signal $signal, #[\SensitiveParameter] ?string $session = null): Decision
     {
         $mode = config('decoy.mode');
+        if ($mode !== 'disabled' && ! Configuration::valid()) {
+            return new Decision($signal, 'degraded');
+        }
 
         return $this->policy->decide($signal, $session === null || $mode === 'disabled' ? null : $this->subject($session), $mode);
     }
@@ -95,7 +98,7 @@ final class Manager
 
     public function remaining(#[\SensitiveParameter] string $session): int
     {
-        if (config('decoy.mode') !== 'enforce') {
+        if (config('decoy.mode') !== 'enforce' || ! Configuration::valid()) {
             return 0;
         }
         try {
@@ -135,6 +138,8 @@ final class Manager
 
     public function identifier(string $name): string
     {
-        return $this->subject($name.':'.Cache::store(config('decoy.store'))->get('decoy:version:'.$name,'initial'));
+        new Signal($name, 'rotation', 'registry');
+
+        return $this->subject($name.':'.Cache::store(config('decoy.store'))->get('decoy:version:'.$name, 'initial'));
     }
 }

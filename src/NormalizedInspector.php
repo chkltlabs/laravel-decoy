@@ -6,7 +6,7 @@ namespace Chkltlabs\Decoy;
 
 final class NormalizedInspector implements Inspector
 {
-    public function matches(Marker $marker, #[\SensitiveParameter] string $text): bool
+    public function matches(#[\SensitiveParameter] Marker $marker, #[\SensitiveParameter] string $text): bool
     {
         $normalized = preg_replace('/[\s\p{Cf}]+/u', '', $text);
         if ($normalized === null) {
