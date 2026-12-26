@@ -9,10 +9,9 @@ jobs:
       fail-fast: false
       matrix:
         php: ['8.2', '8.3', '8.4', '8.5']
-        bench: ['9', '10', '11']
+        bench: ['10', '11']
         exclude:
           - {php: '8.2', bench: '11'}
-          - {php: '8.5', bench: '9'}
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -22,3 +21,18 @@ jobs:
       - run: composer validate --strict
       - run: composer update --with "orchestra/testbench:^${{ matrix.bench }}" --prefer-dist --no-interaction --no-progress
       - run: vendor/bin/phpunit --coverage-text --coverage-filter src tests
+  illuminate-11:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+      - name: Smoke test the standalone components without installing the EOL framework
+        run: |
+          php -r '$p=json_decode(file_get_contents("composer.json"),true); unset($p["require-dev"]);file_put_contents("composer.json",json_encode($p));'
+          composer update --with illuminate/support:^11 --no-interaction --prefer-dist
+          php -d zend.assertions=1 -d assert.exception=1 -r 'require "vendor/autoload.php"; assert(class_exists(Chkltlabs\Decoy\DecoyServiceProvider::class)); assert((new Chkltlabs\Decoy\NormalizedInspector)->matches(new Chkltlabs\Decoy\Marker("fit","private",time()+60),"PRIVATE"));'

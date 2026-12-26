@@ -9,7 +9,7 @@ Spot unexpected use of inert identifiers and detect when an AI response repeats 
 
 ## Install
 
-Use PHP 8.2+ with a compatible Laravel 11, 12 or 13 release. Until the Packagist listing is available, add the GitHub repository first.
+Use PHP 8.2+ with a compatible Laravel 12 or 13 release. Standalone Illuminate 11 components receive smoke tests only because Composer blocks the end-of-life framework. Until the Packagist listing is available, add the GitHub repository first.
 
 ~~~shell
 composer config repositories.decoy vcs https://github.com/chkltlabs/laravel-decoy
